@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="paysecure-diag" name="PaySecure Active-Active Multi-Region (ap-south-1 &lt;-&gt; ap-south-2)">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1600">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Route 53 Latency-Based / Weighted Routing (50/50) + DNSSEC + TTL 10s&#10;Automated Outlier Fencing (&lt;5s Drain on Health Failure)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#232F3E;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="480" y="40" width="1440" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="REGION A: ap-south-1 (Mumbai) — 50% Active Traffic (Merchant Cells 1-22,500)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#15803D;fontColor=#232F3E;fontSize=13;fontStyle=1;align=center;verticalAlign=top;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="1040" height="1360" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="REGION B: ap-south-2 (Hyderabad) — 50% Active Traffic (Merchant Cells 22,501-45,000)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#15803D;fontColor=#232F3E;fontSize=13;fontStyle=1;align=center;verticalAlign=top;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="180" width="1040" height="1360" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="EKS Active (24 Nodes, 180 Pods) + Shield/WAF/ALB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;fontColor=#232F3E;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="260" width="960" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="EKS Active (24 Nodes, 180 Pods) + Shield/WAF/ALB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;fontColor=#232F3E;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="260" width="960" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="Aurora Writer (Cell A) + Write Forwarding&#10;+ RDS Proxy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E40AF;fontColor=#232F3E;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="520" width="460" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="Aurora Secondary (Read + Write Forward) or Cell-Sharded Writer&#10;+ RDS Proxy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E40AF;fontColor=#232F3E;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="520" width="460" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="DynamoDB Global Tables (Multi-Active)&#10;Idempotency Lock: merchant#region#key (LWW + Conditional)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E40AF;fontColor=#232F3E;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="560" y="520" width="480" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="DynamoDB Global Tables (Multi-Active)&#10;Idempotency Lock: merchant#region#key (LWW + Conditional)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E40AF;fontColor=#232F3E;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1840" y="520" width="480" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="ElastiCache (Local Active) + MSK (6 Brokers, Active)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;fontColor=#232F3E;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="740" width="960" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="ElastiCache (Local Active) + MSK (6 Brokers, Active)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;fontColor=#232F3E;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="740" width="960" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="Cross-Region Coordination &amp; Split-Brain Fencing Plane&#10;- Quorum Witness (S3/Route53 Lock) prevents split-brain&#10;- Settlement Reconciliation Saga merges Mumbai + Hyderabad ledgers&#10;- Bi-Directional MSK Replicator + DynamoDB Streams" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#BE123C;fontColor=#232F3E;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="560" y="1340" width="1280" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="50% Latency/Weighted" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#15803D;strokeWidth=3;fontSize=11;fontColor=#15803D;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;" edge="1" parent="1" source="2" target="5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="50% Latency/Weighted" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#15803D;strokeWidth=3;fontSize=11;fontColor=#15803D;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;" edge="1" parent="1" source="2" target="6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="Aurora Storage Sync/Async + Write Forward (15-25ms RTT)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E40AF;strokeWidth=3;fontSize=11;fontColor=#1E40AF;fontStyle=1;labelBackgroundColor=#FFFFFF;startArrow=classic;endArrow=classic;" edge="1" parent="1" source="7" target="8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="DDB Global Multi-Active (&lt;1s)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E40AF;strokeWidth=3;fontSize=11;fontColor=#1E40AF;fontStyle=1;labelBackgroundColor=#FFFFFF;startArrow=classic;endArrow=classic;" edge="1" parent="1" source="9" target="10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="MSK Bi-Dir Replicator (2-10s)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7E22CE;strokeWidth=3;fontSize=11;fontColor=#7E22CE;fontStyle=1;labelBackgroundColor=#FFFFFF;startArrow=classic;endArrow=classic;" edge="1" parent="1" source="11" target="12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,103 @@
+# PaySecure Gateway — Route 53 Multi-Layer Health Check Specification
+# Validated YAML configuration for ap-south-1 (Primary) & ap-south-2 (DR Standby)
+version: "1.0"
+service: paysecure-gateway
+domain: paysecure.in
+dnssec_enabled: true
+
+health_checks:
+  primary_mumbai:
+    calculated_composite:
+      id: hc-paysecure-mumbai-composite
+      type: CALCULATED
+      health_threshold: 2
+      inverted: false
+      children:
+        - hc-mumbai-deep-api
+        - hc-mumbai-synthetic-tx
+        - hc-mumbai-api-slo
+      tags:
+        Environment: production
+        Region: ap-south-1
+        DR-Tier: hot-standby
+
+    children_definitions:
+      - id: hc-mumbai-deep-api
+        type: HTTPS_STR_MATCH
+        fqdn: alb-mumbai.paysecure.in
+        port: 443
+        resource_path: /health/deep
+        search_string: '"status":"UP"'
+        request_interval: 10
+        failure_threshold: 3
+        enable_sni: true
+        measure_latency: true
+        regions:
+          - ap-south-1
+          - ap-southeast-1
+          - eu-west-1
+          - us-east-1
+
+      - id: hc-mumbai-synthetic-tx
+        type: CLOUDWATCH_METRIC
+        insufficient_data_health_status: LastKnownStatus
+        alarm_identifier:
+          name: paysecure-mumbai-synthetic-tx-alarm
+          region: ap-south-2
+        metric:
+          namespace: PaySecure/Synthetics
+          metric_name: SyntheticPaymentSuccess
+          statistic: Minimum
+          period_seconds: 60
+          evaluation_periods: 1
+          threshold: 1.0
+          comparison_operator: LessThanThreshold
+
+      - id: hc-mumbai-api-slo
+        type: CLOUDWATCH_METRIC
+        insufficient_data_health_status: Healthy
+        alarm_identifier:
+          name: paysecure-mumbai-api-slo-breach
+          region: ap-south-2
+        metric:
+          namespace: PaySecure/PaymentAPI
+          metric_name: SuccessRate2xxPercent
+          statistic: Average
+          period_seconds: 60
+          evaluation_periods: 2
+          threshold: 99.5
+          comparison_operator: LessThanThreshold
+
+  secondary_hyderabad:
+    calculated_composite:
+      id: hc-paysecure-hyderabad-composite
+      type: CALCULATED
+      health_threshold: 1
+      inverted: false
+      children:
+        - hc-hyderabad-deep-api
+      tags:
+        Environment: production
+        Region: ap-south-2
+        DR-Tier: hot-standby
+
+    children_definitions:
+      - id: hc-hyderabad-deep-api
+        type: HTTPS_STR_MATCH
+        fqdn: alb-hyderabad.paysecure.in
+        port: 443
+        resource_path: /health/deep
+        search_string: '"status":"UP"'
+        request_interval: 10
+        failure_threshold: 3
+        enable_sni: true
+        measure_latency: true
+
+failover_policy:
+  detection_sla_seconds: 30
+  ttl_seconds: 30
+  orchestrator:
+    service: aws-step-functions
+    state_machine_arn: arn:aws:states:ap-south-2:123456789012:stateMachine:paysecure-dr-failover
+    auto_trigger_on_composite_unhealthy: true
+    manual_override_role: arn:aws:iam::123456789012:role/PaySecureIncidentCommander

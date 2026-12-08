@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="paysecure-diag" name="PaySecure Current-State (ap-south-1)">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1600">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="45,000 Merchants &amp; UPI/Card Clients&#10;3.2M tx/day | 500 Cr INR | 1,200 Peak TPS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#232F3E;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="280" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="AWS WAF + Application Load Balancer&#10;TLS 1.3 | Listener :443 -&gt; EKS Ingress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#232F3E;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="390" y="140" width="320" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="AWS Region: ap-south-1 (Mumbai) | VPC 10.10.0.0/16 | 3 AZs (1a, 1b, 1c) | Single-Region (99.92% Uptime / 7h Downtime/yr)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#232F3E;fontColor=#232F3E;fontSize=14;fontStyle=1;align=center;verticalAlign=top;strokeWidth=2;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="2320" height="1270" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="Amazon EKS Cluster (24 Worker Nodes across 1a/1b/1c, ~180 Pods, Istio mTLS, HPA 60% CPU)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#232F3E;fontSize=13;fontStyle=1;align=center;verticalAlign=top;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="340" width="1480" height="560" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="payment-api&#10;(REST/gRPC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="110" y="395" width="210" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="transaction-processor&#10;(Core Orchestrator)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="350" y="395" width="210" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="fraud-detection&#10;(ML Scoring)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="590" y="395" width="210" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="rate-limiter&#10;(Redis-backed)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="830" y="395" width="210" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="settlement-engine&#10;(Evening Batch)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="395" width="210" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="reconciliation-worker&#10;(T+0/T+1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="395" width="210" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="notification-service&#10;(SMS/Email)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="110" y="520" width="210" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="webhook-dispatcher&#10;(Merchant Events)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="350" y="520" width="210" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="merchant-portal&#10;(Dashboard UI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="590" y="520" width="210" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="audit-logger&#10;(Immutable Events)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="830" y="520" width="210" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="health-monitor&#10;(Probes/Metrics)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="520" width="210" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="PCI DSS Level 1 Cardholder Data Environment (CDE Boundary - Strict NetworkPolicy)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;fontColor=#232F3E;fontSize=12;fontStyle=1;align=center;verticalAlign=top;strokeWidth=2;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="110" y="645" width="700" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="tokenisation-service&#10;(Isolated CDE NodeGroup | AES-256 + KMS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="140" y="700" width="290" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="CDE Token Vault Schema&#10;(Aurora Encrypted + TLS 1.3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="470" y="700" width="300" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="Stateful Data &amp; Streaming Layer (Single-Region SPOF Risk)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#232F3E;fontSize=13;fontStyle=1;align=center;verticalAlign=top;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="930" width="1480" height="580" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="Amazon Aurora PostgreSQL 15.4 (Multi-AZ)&#10;1 Writer (db.r6g.2xlarge, 1a) + 2 Readers (1b, 1c)&#10;Transactions, Merchants, Tokenised Cards, Settlements" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E40AF;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="110" y="990" width="440" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="Amazon DynamoDB&#10;Session &amp; Idempotency Keys&#10;10,000 RCU / 5,000 WCU" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E40AF;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="590" y="990" width="290" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="ElastiCache Redis&#10;Cluster Mode Enabled&#10;Merchant Config, Rate Limits" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E40AF;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="920" y="990" width="290" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="Amazon MSK (Apache Kafka)&#10;6 Brokers across 3 AZs | 50,000 msg/s peak&#10;7-Day Retention (tx, settle, webhook, audit)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="110" y="1190" width="560" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value="Amazon S3 (Single Region)&#10;Settlement Files, Audit Logs, Backups" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#4338CA;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="720" y="1190" width="340" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="Security, Connectivity &amp; Observability (ap-south-1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#B45309;fontColor=#232F3E;fontSize=13;fontStyle=1;align=center;verticalAlign=top;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="340" width="720" height="1170" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" value="Transit Gateway + Partner Bank VPNs&#10;NPCI UPI Switch | Card Networks | Corp Net" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1630" y="400" width="660" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" value="AWS PrivateLink Endpoints (S3, KMS, Secrets Mgr)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1630" y="530" width="660" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="AWS KMS + Secrets Manager (90-Day Auto Rotation)&#10;CloudTrail + GuardDuty" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1630" y="640" width="660" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" value="Observability Stack (Region-Local SPOF)&#10;Prometheus + Grafana (2,400 metrics, 350 alerts)&#10;ELK Stack | Jaeger Tracing | CloudWatch + PagerDuty" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;fontColor=#232F3E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1630" y="790" width="660" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="HTTPS / TLS 1.3 (P99 180ms)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=2;fontSize=11;fontColor=#1D4ED8;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;" edge="1" parent="1" source="2" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" value="HTTPS -&gt; Istio mTLS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;fontSize=11;fontColor=#059669;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;" edge="1" parent="1" source="3" target="6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="gRPC / mTLS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;fontSize=11;fontColor=#059669;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;" edge="1" parent="1" source="6" target="7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="34" value="mTLS :8443" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=2;fontSize=11;fontColor=#DC2626;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;" edge="1" parent="1" source="6" target="18">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="TLS PG :5432" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=2;fontSize=11;fontColor=#DC2626;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;" edge="1" parent="1" source="18" target="19">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="36" value="PG :5432" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E40AF;strokeWidth=2;fontSize=11;fontColor=#1E40AF;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;" edge="1" parent="1" source="7" target="21">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="37" value="HTTPS PrivateLink" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E40AF;strokeWidth=2;fontSize=11;fontColor=#1E40AF;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;" edge="1" parent="1" source="7" target="22">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="38" value="TLS :6379" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E40AF;strokeWidth=2;fontSize=11;fontColor=#1E40AF;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;" edge="1" parent="1" source="9" target="23">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="39" value="Kafka TLS :9094" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7E22CE;strokeWidth=2;fontSize=11;fontColor=#7E22CE;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;" edge="1" parent="1" source="7" target="24">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="40" value="ISO-8583 / NPCI UPI" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B45309;strokeWidth=2;fontSize=11;fontColor=#B45309;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;" edge="1" parent="1" source="10" target="27">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
