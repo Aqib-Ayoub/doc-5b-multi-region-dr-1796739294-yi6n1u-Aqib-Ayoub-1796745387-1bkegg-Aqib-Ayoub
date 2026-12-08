@@ -1,0 +1,10 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp
+493557B_DevOps-Cloud-Engineer_Multi_Region_DR_Architecture_Payment_Systems.docx.pdf
