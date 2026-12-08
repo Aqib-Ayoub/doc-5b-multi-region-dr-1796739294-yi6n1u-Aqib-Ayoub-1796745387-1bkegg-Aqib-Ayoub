@@ -1,0 +1,43 @@
+# Synthetic Monitoring Design Specification (Section A11)
+# Hosted independently in ap-south-2 (Hyderabad) & ap-southeast-1 (Singapore telemetry probe)
+version: "1.0"
+synthetics:
+  - name: synthetic-transaction-test
+    schedule: "rate(1 minute)"
+    regions: ["ap-south-1", "ap-south-2"]
+    target: "https://api.paysecure.in/v1/payments/synthetic"
+    flow:
+      - step: "POST /v1/payments (Rs 1.00 test merchant M-SYNTH-001)"
+      - step: "Verify DynamoDB idempotency lock created"
+      - step: "Verify Aurora ledger commit & MSK tx-events enqueue"
+    max_latency_ms: 250
+    alert_on_failure: P1-Critical
+
+  - name: dns-resolution-verification
+    schedule: "rate(1 minute)"
+    resolvers: ["8.8.8.8", "1.1.1.1", "authoritative-ns"]
+    domain: "api.paysecure.in"
+    dnssec_required: true
+    allowed_cidrs_reference: ["ap-south-1-alb", "ap-south-2-alb"]
+    alert_on_mismatch: P1-Critical
+
+  - name: cross-region-connectivity-check
+    schedule: "rate(1 minute)"
+    source: "ap-south-1"
+    destination: "ap-south-2"
+    metrics: ["rtt_ms", "packet_loss_pct"]
+    thresholds:
+      rtt_ms_max: 35
+      packet_loss_pct_max: 0.1
+
+  - name: certificate-expiry-monitoring
+    schedule: "rate(1 hour)"
+    endpoints: ["api.paysecure.in:443", "portal.paysecure.in:443", "webhooks.paysecure.in:443"]
+    alert_thresholds_days: [30, 14, 7, 1]
+
+  - name: weekly-backup-restore-verification
+    schedule: "cron(0 2 ? * SUN *)"
+    region: "ap-south-2"
+    action: "PITR fast-clone restore of paysecure-secondary + row-checksum verification"
+    max_restore_duration_min: 15
+    archive_evidence_bucket: "s3://paysecure-audit-worm-ap-south-2/backup-verification/"

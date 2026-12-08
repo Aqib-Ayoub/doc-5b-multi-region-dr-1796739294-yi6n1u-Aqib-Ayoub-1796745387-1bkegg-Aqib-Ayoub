@@ -1,0 +1,13 @@
+{
+  "title": "PaySecure — DR Readiness Dashboard",
+  "uid": "paysecure-dr-readiness",
+  "refresh": "30s",
+  "tags": ["paysecure", "dr", "platform-engineering"],
+  "panels": [
+    { "id": 1, "title": "Aurora Global DB Replication Lag (ms)", "type": "timeseries", "targets": [{ "expr": "aws_rds_aurora_global_db_replication_lag_average" }], "thresholds": [{ "value": 500, "color": "red" }] },
+    { "id": 2, "title": "DynamoDB / ElastiCache / MSK Replication Lag", "type": "timeseries", "targets": [{ "expr": "aws_dynamodb_replication_latency_maximum" }, { "expr": "aws_elasticache_global_datastore_replication_lag_maximum" }, { "expr": "aws_kafka_msk_replicator_lag_messages" }] },
+    { "id": 3, "title": "Route 53 Health Check Status (Mumbai & Hyderabad)", "type": "stat", "targets": [{ "expr": "aws_route53_health_check_status_minimum" }] },
+    { "id": 4, "title": "RPO / RTO Compliance Status (Green/Amber/Red)", "type": "gauge", "targets": [{ "expr": "paysecure_dr_estimated_rto_seconds" }, { "expr": "paysecure_dr_estimated_rpo_seconds" }] },
+    { "id": 5, "title": "Last DR Drill Date & Verification Result", "type": "table", "targets": [{ "expr": "paysecure_dr_last_drill_info" }] }
+  ]
+}

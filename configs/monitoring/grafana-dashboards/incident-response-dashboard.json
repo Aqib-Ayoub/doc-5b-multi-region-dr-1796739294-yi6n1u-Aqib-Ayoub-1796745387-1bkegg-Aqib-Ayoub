@@ -1,0 +1,13 @@
+{
+  "title": "PaySecure — Incident Response Dashboard",
+  "uid": "paysecure-incident-response",
+  "refresh": "10s",
+  "tags": ["paysecure", "incident", "sre"],
+  "panels": [
+    { "id": 1, "title": "Regional Service Availability Map", "type": "stat", "targets": [{ "expr": "up{namespace=~\"paysecure.*\"}" }] },
+    { "id": 2, "title": "Payment API Success Rate (2xx/Total %)", "type": "timeseries", "targets": [{ "expr": "(sum(rate(http_requests_total{app=\"payment-api\",status=~\"2..\"}[1m])) / sum(rate(http_requests_total{app=\"payment-api\"}[1m]))) * 100" }], "thresholds": [{ "value": 99.5, "color": "red" }] },
+    { "id": 3, "title": "Error Rates by Microservice (12 Services)", "type": "timeseries", "targets": [{ "expr": "sum by (app) (rate(http_requests_total{status=~\"5..\"}[1m]))" }] },
+    { "id": 4, "title": "Active Alerts Grouped by Severity (P1/P2/P3)", "type": "alertlist", "options": { "groupBy": ["severity"] } },
+    { "id": 5, "title": "Recent Deployment History & Runbook Quick-Links (RB-01..RB-12)", "type": "text", "options": { "content": "Runbooks: docs/05-runbooks/RB-01 through RB-12" } }
+  ]
+}

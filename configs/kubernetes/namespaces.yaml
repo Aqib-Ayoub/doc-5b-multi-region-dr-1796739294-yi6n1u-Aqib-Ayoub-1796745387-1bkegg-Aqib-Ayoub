@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: paysecure
+  labels:
+    kubernetes.io/metadata.name: paysecure
+    istio-injection: enabled
+    compliance: rbi-pa-pg
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: paysecure-cde
+  labels:
+    kubernetes.io/metadata.name: paysecure-cde
+    istio-injection: enabled
+    compliance: pci-dss-v4-cde

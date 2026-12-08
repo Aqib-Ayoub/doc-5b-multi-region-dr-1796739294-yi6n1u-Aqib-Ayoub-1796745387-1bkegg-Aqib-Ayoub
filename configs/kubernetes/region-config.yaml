@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: region-config
+  namespace: paysecure
+data:
+  active-region: "ap-south-1"
+  aurora-endpoint: "paysecure-primary-proxy.proxy-xxxx.ap-south-1.rds.amazonaws.com"
+  aurora-reader-endpoint: "paysecure-primary.cluster-ro-xxxx.ap-south-1.rds.amazonaws.com"
+  redis-endpoint: "clustercfg.paysecure-redis-primary.xxxx.aps1.cache.amazonaws.com"
+  kafka-bootstrap: "b-1.paysecuremskprimary.xxxx.kafka.ap-south-1.amazonaws.com:9094"
+  dynamodb-table: "paysecure-idempotency-sessions"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: feature-flags
+  namespace: paysecure
+data:
+  KAFKA_OUTBOX_FALLBACK: "false"
+  UPI_DEGRADED_MODE: "false"
+  UPI_TRAFFIC_PERCENT: "100"
+  FRAUD_ML_BYPASS: "false"
+  FRAUD_STATIC_VELOCITY_ONLY: "false"
+  SHED_PORTAL_AND_ANALYTICS: "false"
+  PARTITION_FENCE_MODE: "false"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: paysecure-db-credentials
+  namespace: paysecure
+  annotations:
+    secrets-store.csi.k8s.io/provider: "aws"
+    aws.secretsmanager.secret-name: "paysecure/production/aurora-creds"
+type: Opaque
+stringData:
+  # Populated at runtime via AWS Secrets Manager CSI Driver (90-day auto-rotation)
+  DB_USER: "REPLACE_VIA_AWS_SECRETS_MANAGER_CSI"
+  DB_PASSWORD: "REPLACE_VIA_AWS_SECRETS_MANAGER_CSI"

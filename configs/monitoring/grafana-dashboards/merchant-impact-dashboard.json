@@ -1,0 +1,11 @@
+{
+  "title": "PaySecure — Merchant Impact Dashboard",
+  "uid": "paysecure-merchant-impact",
+  "refresh": "1m",
+  "tags": ["paysecure", "merchant-relations", "support"],
+  "panels": [
+    { "id": 1, "title": "Transaction Success Rate by Merchant Tier", "type": "timeseries", "targets": [{ "expr": "sum by (merchant_tier) (rate(payment_tx_success_total[5m])) / sum by (merchant_tier) (rate(payment_tx_total[5m]))" }] },
+    { "id": 2, "title": "Success Rate by Payment Rail (UPI, Cards, NetBanking, Wallets, BNPL)", "type": "timeseries", "targets": [{ "expr": "payment_rail_success_rate" }] },
+    { "id": 3, "title": "Degraded Service Notifications & Estimated Restoration Time", "type": "table", "targets": [{ "expr": "paysecure_active_advisories" }] }
+  ]
+}

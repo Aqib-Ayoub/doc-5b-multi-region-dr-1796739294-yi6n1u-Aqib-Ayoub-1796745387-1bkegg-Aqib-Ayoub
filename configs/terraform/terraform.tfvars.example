@@ -1,0 +1,8 @@
+project_name = "paysecure"
+environment  = "production"
+primary_region = "ap-south-1"
+dr_region      = "ap-south-2"
+dr_tier        = "hot-standby"
+domain_name    = "paysecure.in"
+eks_version    = "1.31"
+# Inject db_master_username and db_master_password via TF_VAR_* or Secrets Manager at apply time

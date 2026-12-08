@@ -1,0 +1,39 @@
+# Istio Circuit Breaker & 40ms Hard Timeout for fraud-detection (Mitigates RB-12)
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: fraud-detection-cb
+  namespace: paysecure
+spec:
+  host: fraud-detection.paysecure.svc.cluster.local
+  trafficPolicy:
+    connectionPool:
+      tcp:
+        maxConnections: 200
+        connectTimeout: 20ms
+      http:
+        http2MaxRequests: 1000
+        maxRequestsPerConnection: 50
+    outlierDetection:
+      consecutive5xxErrors: 3
+      interval: 5s
+      baseEjectionTime: 30s
+      maxEjectionPercent: 100
+---
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: fraud-detection-timeout
+  namespace: paysecure
+spec:
+  hosts:
+    - fraud-detection.paysecure.svc.cluster.local
+  http:
+    - timeout: 40ms
+      retries:
+        attempts: 1
+        perTryTimeout: 20ms
+        retryOn: connect-failure,refused-stream
+      route:
+        - destination:
+            host: fraud-detection.paysecure.svc.cluster.local

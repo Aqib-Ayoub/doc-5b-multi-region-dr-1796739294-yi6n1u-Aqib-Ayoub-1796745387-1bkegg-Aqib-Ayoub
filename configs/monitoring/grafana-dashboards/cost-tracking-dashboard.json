@@ -1,0 +1,12 @@
+{
+  "title": "PaySecure — DR Cost Tracking Dashboard",
+  "uid": "paysecure-cost-tracking",
+  "refresh": "15m",
+  "tags": ["paysecure", "finops", "finance"],
+  "panels": [
+    { "id": 1, "title": "Daily Infrastructure Spend by Region (ap-south-1 vs ap-south-2)", "type": "timeseries", "targets": [{ "expr": "sum by (region) (aws_billing_daily_cost_inr)" }] },
+    { "id": 2, "title": "DR Infrastructure Utilisation & Warm-Pool Ratio", "type": "gauge", "targets": [{ "expr": "paysecure_dr_compute_utilisation_pct" }] },
+    { "id": 3, "title": "Savings Plans / RI Coverage vs On-Demand %", "type": "piechart", "targets": [{ "expr": "paysecure_commitment_coverage_ratio" }] },
+    { "id": 4, "title": "Projected Monthly Cost vs 92.67L Budget Target", "type": "stat", "targets": [{ "expr": "paysecure_projected_monthly_cost_lakhs" }] }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "Version": "2012-10-17",
+  "Id": "paysecure-kms-emergency-lockdown",
+  "Statement": [
+    {
+      "Sid": "AllowAccountRootAdministration",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::123456789012:root" },
+      "Action": [
+        "kms:Create*",
+        "kms:Describe*",
+        "kms:Enable*",
+        "kms:List*",
+        "kms:Put*",
+        "kms:Update*",
+        "kms:Revoke*",
+        "kms:Disable*",
+        "kms:Get*",
+        "kms:Delete*",
+        "kms:ScheduleKeyDeletion",
+        "kms:CancelKeyDeletion"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": ["ap-south-1", "ap-south-2"]
+        }
+      }
+    },
+    {
+      "Sid": "EmergencyRestrictDecryptToPrivateLinkAndTokenisation",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::123456789012:role/paysecure-tokenisation-cde-irsa"
+      },
+      "Action": ["kms:Decrypt", "kms:GenerateDataKeyWithoutPlaintext"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": ["ap-south-1", "ap-south-2"]
+        },
+        "StringLike": {
+          "aws:SourceVpce": "vpce-*"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "PaySecure — Executive DR Summary",
+  "uid": "paysecure-executive-dr",
+  "refresh": "5m",
+  "tags": ["paysecure", "executive", "cto", "cro", "compliance"],
+  "panels": [
+    { "id": 1, "title": "Trailing 30-Day Uptime % (Target 99.99%)", "type": "stat", "targets": [{ "expr": "avg_over_time(paysecure_availability_ratio[30d]) * 100" }] },
+    { "id": 2, "title": "DR Readiness Composite Score (0-100)", "type": "gauge", "targets": [{ "expr": "paysecure_dr_readiness_score" }] },
+    { "id": 3, "title": "Monthly Spend vs 1.40x Board Budget (INR)", "type": "timeseries", "targets": [{ "expr": "paysecure_infra_monthly_spend_inr" }] },
+    { "id": 4, "title": "Upcoming DR Drill Schedule & Compliance Findings", "type": "table", "targets": [{ "expr": "paysecure_compliance_open_findings" }] }
+  ]
+}

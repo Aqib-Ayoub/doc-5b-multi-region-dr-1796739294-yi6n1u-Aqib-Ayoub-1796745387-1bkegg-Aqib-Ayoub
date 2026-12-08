@@ -1,0 +1,69 @@
+[
+  {
+    "Name": "AllowTrustedMerchantsIPSet",
+    "Priority": 0,
+    "Action": { "Allow": {} },
+    "Statement": {
+      "IPSetReferenceStatement": {
+        "ARN": "arn:aws:wafv2:ap-south-1:123456789012:regional/ipset/paysecure-trusted-merchants/00000000-0000-0000-0000-000000000001"
+      }
+    },
+    "VisibilityConfig": {
+      "SampledRequestsEnabled": true,
+      "CloudWatchMetricsEnabled": true,
+      "MetricName": "AllowTrustedMerchantsIPSet"
+    }
+  },
+  {
+    "Name": "BlockPaymentPostsMissingMerchantKey",
+    "Priority": 1,
+    "Action": { "Block": {} },
+    "Statement": {
+      "AndStatement": {
+        "Statements": [
+          {
+            "ByteMatchStatement": {
+              "SearchString": "/v1/payments",
+              "FieldToMatch": { "UriPath": {} },
+              "TextTransformations": [{ "Priority": 0, "Type": "LOWERCASE" }],
+              "PositionalConstraint": "STARTS_WITH"
+            }
+          },
+          {
+            "NotStatement": {
+              "Statement": {
+                "SizeConstraintStatement": {
+                  "FieldToMatch": { "SingleHeader": { "Name": "x-paysecure-key" } },
+                  "ComparisonOperator": "GE",
+                  "Size": 16,
+                  "TextTransformations": [{ "Priority": 0, "Type": "NONE" }]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "VisibilityConfig": {
+      "SampledRequestsEnabled": true,
+      "CloudWatchMetricsEnabled": true,
+      "MetricName": "BlockPaymentPostsMissingMerchantKey"
+    }
+  },
+  {
+    "Name": "EmergencyEdgeRateLimit500",
+    "Priority": 2,
+    "Action": { "Block": {} },
+    "Statement": {
+      "RateBasedStatement": {
+        "Limit": 500,
+        "AggregateKeyType": "IP"
+      }
+    },
+    "VisibilityConfig": {
+      "SampledRequestsEnabled": true,
+      "CloudWatchMetricsEnabled": true,
+      "MetricName": "EmergencyEdgeRateLimit500"
+    }
+  }
+]

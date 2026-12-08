@@ -1,0 +1,98 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: paysecure-multi-region-dr-alerts
+  namespace: monitoring
+spec:
+  groups:
+    - name: paysecure.dr.replication
+      rules:
+        - alert: AuroraGlobalDBReplicationLagCritical
+          expr: aws_rds_aurora_global_db_replication_lag_average > 500
+          for: 2m
+          labels:
+            severity: P1-Critical
+            runbook: RB-01
+          annotations:
+            summary: "Aurora Global DB replication lag > 500ms for 2 checks"
+
+        - alert: DynamoDBGlobalTableLagCritical
+          expr: aws_dynamodb_replication_latency_maximum > 1000
+          for: 3m
+          labels:
+            severity: P1-Critical
+            runbook: RB-05
+          annotations:
+            summary: "DynamoDB Global Table lag > 1000ms for 3 checks"
+
+        - alert: ElastiCacheGlobalDatastoreLagHigh
+          expr: aws_elasticache_global_datastore_replication_lag_maximum > 2000
+          for: 3m
+          labels:
+            severity: P2-High
+          annotations:
+            summary: "ElastiCache Global Datastore lag > 2000ms for 3 checks"
+
+        - alert: MSKReplicatorLagHigh
+          expr: aws_kafka_msk_replicator_lag_messages > 10000
+          for: 5m
+          labels:
+            severity: P2-High
+            runbook: RB-04
+          annotations:
+            summary: "MSK Replicator lag > 10,000 messages for 5 minutes"
+
+    - name: paysecure.dr.health_and_slo
+      rules:
+        - alert: Route53HealthCheckFailed
+          expr: aws_route53_health_check_status_minimum == 0
+          for: 30s
+          labels:
+            severity: P1-Critical
+            runbook: RB-01
+          annotations:
+            summary: "Route 53 composite health check UNHEALTHY"
+
+        - alert: PaymentAPISuccessRateCritical
+          expr: (sum(rate(http_requests_total{app="payment-api",status=~"2.."}[2m])) / sum(rate(http_requests_total{app="payment-api"}[2m]))) * 100 < 99.5
+          for: 2m
+          labels:
+            severity: P1-Critical
+            runbook: RB-12
+          annotations:
+            summary: "Payment API 2xx success rate < 99.5% for 2 minutes"
+
+        - alert: TransactionProcessingP99LatencyHigh
+          expr: histogram_quantile(0.99, sum(rate(payment_tx_duration_ms_bucket[5m])) by (le)) > 300
+          for: 5m
+          labels:
+            severity: P2-High
+          annotations:
+            summary: "Transaction processing P99 exceeded 300ms NPCI UPI ceiling"
+
+        - alert: EKSUnreadyNodesHigh
+          expr: count(kube_node_status_condition{condition="Ready",status="false"}) > 2
+          for: 3m
+          labels:
+            severity: P2-High
+            runbook: RB-10
+          annotations:
+            summary: "More than 2 EKS nodes unready for 3 minutes"
+
+        - alert: KMSUsageAnomalyCritical
+          expr: rate(aws_kms_decrypt_calls_total[1h]) > 3 * avg_over_time(rate(aws_kms_decrypt_calls_total[1h])[7d:1h])
+          for: 5m
+          labels:
+            severity: P1-Critical
+            runbook: RB-06
+          annotations:
+            summary: "KMS Decrypt API usage > 3x normal hourly volume"
+
+        - alert: DRRegionReadinessUnhealthy
+          expr: paysecure_dr_region_composite_health == 0
+          for: 1m
+          labels:
+            severity: P1-Critical
+            runbook: RB-01
+          annotations:
+            summary: "DR region (ap-south-2) composite health check unhealthy"

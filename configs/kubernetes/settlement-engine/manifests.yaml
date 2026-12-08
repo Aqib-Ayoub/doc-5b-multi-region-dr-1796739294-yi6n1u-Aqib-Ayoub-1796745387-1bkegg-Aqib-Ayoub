@@ -1,0 +1,108 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: settlement-engine
+  namespace: paysecure
+  labels:
+    app: settlement-engine
+    tier: settlement
+spec:
+  replicas: 4
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: settlement-engine
+  template:
+    metadata:
+      labels:
+        app: settlement-engine
+    spec:
+      containers:
+        - name: settlement-engine
+          image: 123456789012.dkr.ecr.ap-south-1.amazonaws.com/paysecure/settlement-engine:v2.14.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "1500m"
+              memory: "2Gi"
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 15
+          env:
+            - name: BATCH_SIZE_ROWS
+              value: "2000"
+            - name: BATCH_PACER_MS
+              value: "50"
+            - name: MAX_AURORA_LAG_MS
+              value: "5000"
+            - name: DB_ENDPOINT
+              valueFrom:
+                configMapKeyRef:
+                  name: region-config
+                  key: aurora-endpoint
+            - name: KAFKA_BOOTSTRAP
+              valueFrom:
+                configMapKeyRef:
+                  name: region-config
+                  key: kafka-bootstrap
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: settlement-engine
+  namespace: paysecure
+spec:
+  selector:
+    app: settlement-engine
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: settlement-engine-hpa
+  namespace: paysecure
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: settlement-engine
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: settlement-engine-pdb
+  namespace: paysecure
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: settlement-engine

@@ -1,0 +1,88 @@
+{
+  "Alarms": [
+    {
+      "AlarmName": "PaySecure-AuroraGlobalDB-ReplicationLag-P1",
+      "Namespace": "AWS/RDS",
+      "MetricName": "AuroraGlobalDBReplicationLag",
+      "Dimensions": [{ "Name": "DBClusterIdentifier", "Value": "paysecure-secondary" }],
+      "Statistic": "Maximum",
+      "Period": 60,
+      "EvaluationPeriods": 2,
+      "Threshold": 500,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "Severity": "P1-Critical"
+    },
+    {
+      "AlarmName": "PaySecure-DynamoDB-GlobalLag-P1",
+      "Namespace": "AWS/DynamoDB",
+      "MetricName": "ReplicationLatency",
+      "Dimensions": [
+        { "Name": "TableName", "Value": "paysecure-idempotency-sessions" },
+        { "Name": "ReceivingRegion", "Value": "ap-south-2" }
+      ],
+      "Statistic": "Maximum",
+      "Period": 60,
+      "EvaluationPeriods": 3,
+      "Threshold": 1000,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "Severity": "P1-Critical"
+    },
+    {
+      "AlarmName": "PaySecure-ElastiCache-GlobalLag-P2",
+      "Namespace": "AWS/ElastiCache",
+      "MetricName": "GlobalDatastoreReplicationLag",
+      "Dimensions": [{ "Name": "ReplicationGroupId", "Value": "paysecure-redis-dr" }],
+      "Statistic": "Maximum",
+      "Period": 60,
+      "EvaluationPeriods": 3,
+      "Threshold": 2000,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "Severity": "P2-High"
+    },
+    {
+      "AlarmName": "PaySecure-MSK-ReplicatorLag-P2",
+      "Namespace": "AWS/Kafka",
+      "MetricName": "ReplicationLatency",
+      "Statistic": "Maximum",
+      "Period": 60,
+      "EvaluationPeriods": 5,
+      "Threshold": 10000,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "Severity": "P2-High"
+    },
+    {
+      "AlarmName": "PaySecure-Route53-CompositeHealth-P1",
+      "Namespace": "AWS/Route53",
+      "MetricName": "HealthCheckStatus",
+      "Dimensions": [{ "Name": "HealthCheckId", "Value": "hc-paysecure-mumbai-composite" }],
+      "Statistic": "Minimum",
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1,
+      "ComparisonOperator": "LessThanThreshold",
+      "Severity": "P1-Critical"
+    },
+    {
+      "AlarmName": "PaySecure-PaymentAPI-SuccessRate-P1",
+      "Namespace": "PaySecure/PaymentAPI",
+      "MetricName": "SuccessRate2xxPercent",
+      "Statistic": "Average",
+      "Period": 60,
+      "EvaluationPeriods": 2,
+      "Threshold": 99.5,
+      "ComparisonOperator": "LessThanThreshold",
+      "Severity": "P1-Critical"
+    },
+    {
+      "AlarmName": "PaySecure-TxProcessing-P99Latency-P2",
+      "Namespace": "PaySecure/PaymentAPI",
+      "MetricName": "TransactionP99LatencyMs",
+      "Statistic": "p99",
+      "Period": 60,
+      "EvaluationPeriods": 5,
+      "Threshold": 300,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "Severity": "P2-High"
+    }
+  ]
+}

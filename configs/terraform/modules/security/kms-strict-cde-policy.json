@@ -1,0 +1,53 @@
+{
+  "Version": "2012-10-17",
+  "Id": "paysecure-kms-strict-cde-india-only",
+  "Statement": [
+    {
+      "Sid": "EnableIndiaRootGovernance",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::123456789012:root" },
+      "Action": "kms:*",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": ["ap-south-1", "ap-south-2"]
+        }
+      }
+    },
+    {
+      "Sid": "DenyAllNonIndianRegions",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "kms:*",
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "aws:RequestedRegion": ["ap-south-1", "ap-south-2"]
+        }
+      }
+    },
+    {
+      "Sid": "AllowTokenisationCDEEncryptionAndDecrypt",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": [
+          "arn:aws:iam::123456789012:role/paysecure-tokenisation-cde-irsa",
+          "arn:aws:iam::123456789012:role/paysecure-reencrypt-worker"
+        ]
+      },
+      "Action": [
+        "kms:Encrypt",
+        "kms:Decrypt",
+        "kms:ReEncrypt*",
+        "kms:GenerateDataKey*",
+        "kms:DescribeKey"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringLike": {
+          "aws:SourceVpce": "vpce-*"
+        }
+      }
+    }
+  ]
+}
